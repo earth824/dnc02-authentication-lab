@@ -1,4 +1,4 @@
-// 03-sign-token.js
+// 03-sign-token.js — ✅ SOLUTION
 // GOAL: create a signed JWT access token that identifies a user (by id + email).
 //
 // Run it:   pnpm sign
@@ -8,29 +8,25 @@
 // or passwords in a token payload.
 // Try this: sign a token, copy it, and paste it at https://jwt.io to see the three parts.
 
-// TODO 1: Import everything this script needs to sign a token.
-//         (Two of them — the JWT secret and the token lifetime — live in the config file.)
+import jwt from 'jsonwebtoken';
+import { JWT_SECRET, TOKEN_TTL } from './config.js';
 
-// TODO 2: Write a function called `signToken` that takes a user's `id` and `email`, creates a
-//         signed token that identifies that user, and RETURNS the token. Include three things:
-//           - who the token is about: the user id, as the "sub" (subject) claim
-//           - the user's email (as another claim)
-//           - when it expires: use the token lifetime from the config
+// Create a signed token identifying the user:
+//   - sub:   the user id (the standard "subject" claim — who the token is about)
+//   - email: an extra claim
+//   - expiresIn: the token lifetime from config (jwt adds the "exp" claim for us)
+function signToken(id, email) {
+  return jwt.sign({ sub: id, email }, JWT_SECRET, { expiresIn: TOKEN_TTL });
+}
 
-// TODO 3: Call your signToken function below and print what it returns.
 const run = async () => {
-  // 👉 Enter the user's id:
-  const id = 'type-a-user-id-here';
-  // 👉 Enter the user's email:
-  const email = 'type-an-email-here';
-  // 👉 Call your signToken function here and store what it returns:
-  const token = 'TODO: call your signToken function';
+  const id = 'u_1001';
+  const email = 'alice@example.com';
+  const token = signToken(id, email);
 
   console.log(`Access token for "${email}" (id: ${id}):`);
   console.log(token);
-  console.log(
-    '\nTip: paste it at https://jwt.io to inspect the header/payload/signature.'
-  );
+  console.log('\nTip: paste it at https://jwt.io to inspect the header/payload/signature.');
 };
 
 run();

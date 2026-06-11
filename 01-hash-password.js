@@ -1,4 +1,4 @@
-// 01-hash-password.js
+// 01-hash-password.js — ✅ SOLUTION
 // GOAL: turn a plaintext password into a bcrypt hash — the only form you should ever store.
 //
 // Run it:   pnpm hash
@@ -6,19 +6,18 @@
 //           That's the random "salt" bcrypt mixes in, so two users with the same password
 //           don't get the same hash.
 
-// TODO 1: Import everything this script needs to hash a password.
-//         (One of them — the bcrypt rounds value — lives in the config file.)
+import bcrypt from 'bcrypt';
+import { BCRYPT_ROUNDS } from './config.js';
 
-// TODO 2: Write a function called `hashPassword` that takes a `password` parameter,
-//         hashes it with bcrypt and RETURNS the hash.
-//         A bcrypt hash looks like: $2b$10$.... (60 characters; cost factor + salt are baked in).
+// Hash a plaintext password. bcrypt.hash is async; it bakes the cost factor + a random salt
+// into the returned 60-character string (e.g. $2b$10$...).
+async function hashPassword(password) {
+  return await bcrypt.hash(password, BCRYPT_ROUNDS);
+}
 
-// TODO 3: Call your hashPassword function below with a password of your choice and print what it returns.
 const run = async () => {
-  // 👉 Enter your own password to hash:
-  const password = 'type-your-password-here';
-  // 👉 Call your hashPassword function here and store what it returns:
-  const hash = 'TODO: call your hashPassword function';
+  const password = 'devnest';
+  const hash = await hashPassword(password);
 
   console.log('Password :', password);
   console.log('Hash     :', hash);
