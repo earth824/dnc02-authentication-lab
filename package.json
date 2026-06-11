@@ -1,0 +1,26 @@
+{
+  "name": "auth-lab",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "hash": "nodemon 01-hash-password.js",
+    "verify": "nodemon 02-verify-password.js",
+    "sign": "nodemon 03-sign-token.js",
+    "verify-token": "nodemon 04-verify-token.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.1.3",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
